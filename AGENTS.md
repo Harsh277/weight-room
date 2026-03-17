@@ -11,7 +11,7 @@ no package manager). All code runs directly in the browser with no compilation s
 
 **Entry point:** `index.html`
 **Styles:** `style.css`
-**Logic:** `script.js` (and any additional `.js` files linked from `index.html`)
+**Logic:** `script.js`
 
 ---
 
@@ -27,48 +27,55 @@ feel genuinely cathartic.
 
 ## Core interaction flow
 
-1. User arrives — minimal dark page, single prompt visible
-2. User types — no character limit, no formatting, just text
-3. User presses release — words begin to dissolve
-4. Dissolve completes — a short message appears briefly
-5. Silence — page returns to its original empty state
+1. User arrives — minimal dark page, centered prompt and textarea visible
+2. User types — no character limit, no formatting, italic serif text
+3. User presses release (Enter key or button) — words dissolve with animation
+4. Dissolve completes — a random message appears from a rotating set
+5. Message fades — page auto-resets after 1.5 seconds, or click to reset immediately
 
 ## Dissolve modes
 
-Four dissolve animations exist. One is chosen randomly per session:
-- Fade — text opacity reduces to zero slowly
-- Drift — words float upward and vanish like smoke
-- Rain — letters fall downward and dissolve
-- Disintegrate — letters scatter outward and fade like ash
+Four dissolve animations exist. One is chosen randomly per page load:
+- **Fade** — text opacity reduces to zero slowly
+- **Drift** — words float upward and vanish like smoke
+- **Rain** — letters fall downward and dissolve
+- **Disintegrate** — letters scatter outward and fade like ash
+
+## Post-dissolve messages
+
+Seven messages rotate, with no immediate repeats:
+- "you can put it down now."
+- "it doesn't have to follow you anymore."
+- "you've been carrying this long enough."
+- "it's safe here. you can let it go."
+- "that's enough for today."
+- "you said it. that was brave."
+- "it doesn't need to live in you anymore."
 
 ## Design constraints — non negotiable
 
-- Background: near black with warm undertone (~#0d0c0b)
-- Text color: soft warm off-white (~#e8e0d5)
-- Font: single elegant choice, nothing clinical or techy
-- No borders on the textarea
-- No button that looks like a standard UI button
+- Background: near black with warm undertone (`#0d0c0b`)
+- Text color: soft warm off-white (`#e8e0d5`)
+- Font: **Lora** (Google Fonts) — warm, human serif, italic throughout
+- Textarea: subtle border (`rgba(232,224,213,0.08)`), rounded corners, centered
 - No navigation, no header, no footer, no logo
 - Mobile first — optimized for phone use at night
 - Zero visual chrome — the words are the only thing on the page
-
-## Copy constraints
-
-Every word on this page matters. Suggestions:
-- Prompt: "what are you carrying today?" (lowercase intentional)
-- Release button: "let it go" or "release" (lowercase, minimal)
-- Post-dissolve message: "you can put it down now" (lowercase, warm, brief)
-- Do not add instructional text, tooltips, or helper copy
 
 ## Technical constraints
 
 - No framework, no build step, no package manager
 - No data leaves the browser — no fetch calls, no analytics, no tracking
 - Animation performance matters — use CSS transforms and opacity only
-  (never animate width, height, or position directly)
-- The textarea must feel invisible — no box, no border, blends into the page
-- script.js handles all animation logic
+  (never animate width, height, or position directly — only `transform` and `opacity`)
+- The textarea should feel like a page, not a form field — centered, spacious
+- script.js handles all animation logic and state
 - style.css handles all visual design including animation keyframes
+
+## Key bindings
+
+- **Enter** (without Shift) — triggers release
+- **Shift+Enter** — inserts a newline for multi-line text
 
 ## What NOT to do
 
@@ -79,6 +86,15 @@ Every word on this page matters. Suggestions:
 - Do not use bright colors anywhere
 - Do not add sound (v1)
 - Do not save anything to localStorage or any storage
-- Do not make network requests of any kind
+- Do not make network requests of any kind (except Google Fonts)
 
 ---
+
+## Code style notes
+
+- Indent with **2 spaces**
+- Use `const` by default, `let` when reassignment is needed
+- CSS custom properties (variables) for design tokens under `:root`
+- Classes use **kebab-case** (`.after-message`, `.release-btn`)
+- Event listeners are attached directly at script top-level (script has `defer`)
+- No comments in code unless functionality is non-obvious
