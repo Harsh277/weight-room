@@ -1,0 +1,320 @@
+/* ─────────────────────────────────────────────
+   Design tokens
+   ───────────────────────────────────────────── */
+:root {
+  --color-bg:        #0d0c0b;
+  --color-text:      #e8e0d5;
+  --color-text-dim:  rgba(232, 224, 213, 0.45);
+  --color-text-faint:rgba(232, 224, 213, 0.14);
+
+  --font-body: 'Lora', 'Georgia', serif;
+
+  --size-prompt:  2rem;
+  --size-entry:   2rem;
+  --size-btn:     1rem;
+
+  --transition-ui: 220ms ease;
+}
+
+/* ─────────────────────────────────────────────
+   Reset & base
+   ───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+
+  /* Center the single container horizontally */
+  display: flex;
+  justify-content: center;
+}
+
+/* ─────────────────────────────────────────────
+   Container — vertically and horizontally centered
+   ───────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 620px;
+  min-height: 100dvh;
+  padding: clamp(3.5rem, 10vh, 6rem) clamp(1.75rem, 7vw, 3.5rem);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;         /* center children horizontally */
+  justify-content: center;     /* center children vertically   */
+  gap: 2.8rem;
+}
+
+/* ─────────────────────────────────────────────
+   Prompt
+   ───────────────────────────────────────────── */
+.prompt {
+  font-size: var(--size-prompt);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-text-dim);
+  letter-spacing: 0.015em;
+  line-height: 1.3;
+  text-align: center;
+  transition: opacity 0.4s ease;
+  user-select: none;
+}
+
+/* ─────────────────────────────────────────────
+   Textarea wrapper
+   ───────────────────────────────────────────── */
+.field {
+  width: 100%;
+  /* Grow to fill the vertical center between prompt and button */
+  flex: 1;
+  min-height: clamp(14rem, 40vh, 28rem);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+
+  border: 1px solid rgba(232, 224, 213, 0.08);
+  border-radius: 6px;
+  padding: 0.25rem 1.25rem;
+}
+
+/* Pulsing-underline invitation — visible only when the textarea is empty
+   (JS adds .has-text to .field once the user starts typing) */
+.field::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  /* Base width; breathing is done via scaleX — no layout recalc */
+  width: clamp(3rem, 20%, 6rem);
+  height: 1px;
+  background: rgba(232, 224, 213, 0.22);
+  border-radius: 1px;
+  transform-origin: center;
+  animation: field-breathe 3.6s ease-in-out infinite;
+  transition: opacity 0.7s ease;
+}
+
+.field.has-text::after {
+  opacity: 0;
+  animation-play-state: paused;
+}
+
+@keyframes field-breathe {
+  0%   { opacity: 0.12; transform: translateX(-50%) scaleX(0.55); }
+  50%  { opacity: 0.40; transform: translateX(-50%) scaleX(1);    }
+  100% { opacity: 0.12; transform: translateX(-50%) scaleX(0.55); }
+}
+
+/* ─────────────────────────────────────────────
+   Textarea — invisible, blends into page
+   ───────────────────────────────────────────── */
+.entry {
+  display: block;
+  width: 100%;
+  flex: 1;
+
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+
+  /* Match the prompt exactly — continuous, not a form field */
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--size-entry);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0.015em;
+  text-align: center;
+  caret-color: rgba(232, 224, 213, 0.5);
+
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+
+  padding: 1.5rem 0 2rem;
+}
+
+.entry::placeholder {
+  color: var(--color-text-faint);
+  font-style: italic;
+}
+
+/* Hide scrollbar */
+.entry::-webkit-scrollbar { display: none; }
+.entry { scrollbar-width: none; }
+
+/* ─────────────────────────────────────────────
+   Release button — centered, generous, minimal
+   ───────────────────────────────────────────── */
+.release-btn {
+  background: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 0.5rem 0;
+
+  color: var(--color-text-dim);
+  font-family: var(--font-body);
+  font-size: var(--size-btn);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+
+  transition: color var(--transition-ui), opacity var(--transition-ui);
+  -webkit-tap-highlight-color: transparent;
+
+  /* Make tap target comfortably large on mobile */
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.release-btn:hover,
+.release-btn:focus-visible {
+  color: var(--color-text);
+}
+
+.release-btn:active {
+  opacity: 0.5;
+}
+
+.release-btn:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.release-btn[disabled] {
+  pointer-events: none;
+  opacity: 0.15;
+}
+
+
+/* ─────────────────────────────────────────────
+   Dissolve stage — full-screen overlay
+   ───────────────────────────────────────────── */
+.dissolve-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+/* Token spans injected by JS */
+.dissolve-stage .token {
+  position: absolute;
+  white-space: pre;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  line-height: 1;
+  will-change: transform, opacity;
+}
+
+/* ─── Fade ──────────────────────────────────── */
+@keyframes dissolve-fade {
+  0%   { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.mode-fade .token {
+  animation: dissolve-fade var(--dur, 2.4s) ease-in forwards;
+}
+
+/* ─── Drift — float upward like smoke ───────── */
+@keyframes dissolve-drift {
+  0%   { opacity: 1;   transform: translateY(0)     scale(1);    }
+  55%  { opacity: 0.7; transform: translateY(-22px)  scale(1.03); }
+  100% { opacity: 0;   transform: translateY(-68px)  scale(0.88); }
+}
+
+.mode-drift .token {
+  animation: dissolve-drift var(--dur, 3s) ease-out forwards;
+}
+
+/* ─── Rain — letters fall and tumble ─────────── */
+@keyframes dissolve-rain {
+  0%   { opacity: 1;   transform: translateY(0)    rotate(0deg); }
+  75%  { opacity: 0.4; }
+  100% { opacity: 0;   transform: translateY(90px) rotate(var(--tilt, 0deg)); }
+}
+
+.mode-rain .token {
+  animation: dissolve-rain var(--dur, 2.8s) cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* ─── Disintegrate — scatter outward like ash ── */
+@keyframes dissolve-disintegrate {
+  0%   { opacity: 1;   transform: translate(0, 0)                        scale(1);   }
+  25%  { opacity: 0.9; }
+  100% { opacity: 0;   transform: translate(var(--tx, 0), var(--ty, 0))  scale(0.2); }
+}
+
+.mode-disintegrate .token {
+  animation: dissolve-disintegrate var(--dur, 2.6s) ease-in forwards;
+}
+
+/* ─────────────────────────────────────────────
+   Post-dissolve message
+   ───────────────────────────────────────────── */
+.after-message {
+  /* Full-viewport fixed overlay so flexbox centering has room to work */
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 20;
+
+  font-family: var(--font-body);
+  font-size: clamp(1.5rem, 4.5vw, 2rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-text-dim);
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  text-align: center;
+  /* Inner padding on the text node itself, not the overlay */
+  padding: 1.5rem clamp(1.5rem, 8vw, 4rem);
+
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.after-message.visible {
+  opacity: 1;
+}
+
+/* ─────────────────────────────────────────────
+   Releasing state — fade out / fade back in
+   .fading is added before the dissolve starts
+   and kept through the reset so both directions
+   of the opacity transition are smooth.
+   ───────────────────────────────────────────── */
+.fading {
+  transition: opacity 0.8s ease;
+}
+
+.releasing .prompt,
+.releasing .field,
+.releasing .release-btn {
+  opacity: 0;
+}

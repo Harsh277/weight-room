@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>weight room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <p class="prompt">what are you carrying today?</p>
+
+      <div class="field">
+        <textarea
+          id="entry"
+          class="entry"
+          aria-label="what are you carrying today?"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+        ></textarea>
+      </div>
+
+      <button id="release-btn" class="release-btn" type="button">let it go</button>
+
+      <div id="dissolve-stage" class="dissolve-stage" aria-hidden="true"></div>
+
+      <p id="after-message" class="after-message" aria-live="polite"></p>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
